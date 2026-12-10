@@ -2481,3 +2481,5 @@ html, body { overflow-x: clip; }
 .about-full .cv h3:first-child { margin-top: 0; }
 /* que no se corte la tilde de «MÍ» */
 .about-hero__title > div { padding-top: 0.24em; margin-top: -0.24em; }
+/* «Sobre mí» en trama de puntos naranja */
+.about-hero__canvas { display: block; width: 100%; height: clamp(150px, 27vw, 400px); touch-action: pan-y; }

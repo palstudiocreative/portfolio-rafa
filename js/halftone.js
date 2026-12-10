@@ -18,7 +18,7 @@ export function dustRand(seed = 20260) {
 }
 export const dustClock = () => (Date.now() % 1e7) / 1000;
 
-export function createHalftone(canvas, { lines = ["Rafael", "Palacios"] } = {}) {
+export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align = "alternate", top: topOpt, bottom: bottomOpt, saveN = true } = {}) {
   const ctx = canvas.getContext("2d");
   const off = document.createElement("canvas");
   const octx = off.getContext("2d", { willReadFrequently: true });
@@ -73,8 +73,8 @@ export function createHalftone(canvas, { lines = ["Rafael", "Palacios"] } = {}) 
 
     const overlap = mobile ? 0.03 : 0.085; // cuánto se montan las letras (en móvil menos, para que se lea)
     const padX = Math.max(14, W * 0.02);
-    const top = mobile ? 70 : 74;
-    const bottom = mobile ? 110 : 120;
+    const top = topOpt ?? (mobile ? 70 : 74);
+    const bottom = bottomOpt ?? (mobile ? 110 : 120);
     const avail = W - padX * 2;
     const lineGap = 0.94; // interlineado: las dos líneas no llegan a tocarse
 
@@ -90,7 +90,7 @@ export function createHalftone(canvas, { lines = ["Rafael", "Palacios"] } = {}) 
     const y0 = top + (H - top - bottom - blockH) / 2 + size * 0.78;
     lines.forEach((line, i) => {
       const lw = lineWidth(line, size, overlap);
-      const x = i % 2 === 0 ? padX : W - padX - lw;
+      const x = align === "left" || i % 2 === 0 ? padX : W - padX - lw;
       drawLine(line, size, x, y0 + i * size * lineGap, overlap);
     });
 
@@ -121,7 +121,7 @@ export function createHalftone(canvas, { lines = ["Rafael", "Palacios"] } = {}) 
       sy[i] = rnd() * H;
     }
     // la cortina del nombre usa este mismo número de puntos
-    try { localStorage.setItem(`dustN-${Math.round(W)}x${Math.round(H)}`, String(N)); } catch (e) {}
+    if (saveN) try { localStorage.setItem(`dustN-${Math.round(W)}x${Math.round(H)}`, String(N)); } catch (e) {}
     draw();
   }
 

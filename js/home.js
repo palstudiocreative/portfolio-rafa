@@ -286,7 +286,17 @@ gsap.from(".studio__ui > *, .studio__info > *", {
 {
   const about = document.querySelector(".about-full");
   if (about) {
-    revealChars(about.querySelector(".about-hero__title"), { scrollTrigger: { trigger: about, start: "top 75%" } });
+    // título con trama de puntos naranja: se forma al llegar al apartado
+    const ht = createHalftone(about.querySelector("#about-canvas"), { lines: ["Sobre", "mí"], align: "left", top: 4, bottom: 4, saveN: false });
+    ht.color = getComputedStyle(document.documentElement).getPropertyValue("--red").trim() || "#e8361c";
+    ht.init().then(() => {
+      const o = { a: 0 };
+      gsap.to(o, {
+        a: 1, duration: reduceMotion ? 0.01 : 2.2, ease: "power2.inOut",
+        onUpdate: () => (ht.assemble = o.a),
+        scrollTrigger: { trigger: about, start: "top 70%", once: true },
+      });
+    });
     revealLines(about.querySelector(".about-lead"), { scrollTrigger: { trigger: about.querySelector(".about-lead"), start: "top 85%" } });
     about.querySelectorAll(".cv li").forEach((li) =>
       gsap.from(li, { opacity: 0, y: 20, duration: 1, ease: "expo.out", scrollTrigger: { trigger: li, start: "top 92%" } })

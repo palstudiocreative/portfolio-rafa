@@ -126,7 +126,9 @@
     <!-- Sobre mí (antes era una página aparte, sobre.html) -->
     <section class="about-full" id="sobre">
       <div class="about-hero">
-        <h2 class="about-hero__title display">Sobre<br>mí</h2>
+        <h2 class="visually-hidden">Sobre mí</h2>
+          <!-- «Sobre mí» con la misma trama de puntos que el nombre, en naranja -->
+          <canvas class="about-hero__canvas" id="about-canvas" aria-hidden="true" data-cursor-hide></canvas>
       </div>
 
       <div class="about-grid">
