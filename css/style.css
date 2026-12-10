@@ -2493,44 +2493,27 @@ html, body { overflow-x: clip; }
   left: calc((var(--title-r, calc(1.12 * var(--th))) + 100%) / 2);
   top: calc(clamp(70px, 7vw, 110px) + var(--th) / 2);
   transform: translate(-50%, -50%);
-  width: clamp(150px, 23vw, 340px);
+  /* el vídeo es cuadrado con margen beige alrededor del personaje */
+  width: clamp(190px, 29.5vw, 436px);
 }
 .about-avatar img { display: block; width: 100%; height: auto; }
-/* respira todo junto (imagen + ojos) */
-.about-avatar__stage { transform-origin: 50% 100%; animation: avatar-breathe 4.2s ease-in-out infinite; }
-.about-avatar__eyes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.about-avatar.has-video .about-avatar__eyes, .about-avatar.is-talking .about-avatar__eyes { opacity: 0; }
-@keyframes avatar-breathe { 50% { transform: scale(1.008, 1.016); } }
-@media (prefers-reduced-motion: reduce) { .about-avatar__stage { animation: none; } }
+
 @media (max-width: 700px) {
   .about-avatar { position: static; transform: none; width: 82%; margin: 24px auto 0; }
 }
-/* avatar: vídeos encima de la imagen, fundidos con el beige */
-.about-avatar__stage { position: relative; }
+/* avatar: el vídeo tapa la imagen en cuanto empieza a reproducirse */
+.about-avatar__stage {
+  position: relative;
+  /* bordes fundidos con el fondo, por si el vídeo cambia un pelo de tono */
+  --fade: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 97%, transparent);
+  -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in;
+          mask-image: var(--fade); mask-composite: intersect;
+}
 .about-avatar__stage video {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-  mix-blend-mode: multiply; opacity: 0; transition: opacity .4s;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .5s;
 }
-.about-avatar.has-video .is-idle { opacity: 1; }
-.about-avatar.has-video .about-avatar__stage img { opacity: 0; }
-.about-avatar.is-talking .is-talk { opacity: 1; }
-.about-avatar.is-talking .is-idle { opacity: 0; }
-.about-avatar.is-talking .about-avatar__stage img { opacity: 0; }
-.about-avatar__player {
-  pointer-events: auto; display: flex; align-items: center; gap: 12px;
-  margin-top: 14px; color: var(--ink);
-}
-.about-avatar__player[hidden] { display: none; }
-.about-avatar__play {
-  flex: none; width: 38px; height: 38px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--red); color: var(--paper);
-  border: 0; cursor: pointer; transition: transform .2s;
-}
-.about-avatar__play:hover { transform: scale(1.08); }
-.about-avatar__play svg { width: 14px; height: 14px; }
-.about-avatar__play .i-pause, .about-avatar.is-talking .about-avatar__play .i-play { display: none; }
-.about-avatar.is-talking .about-avatar__play .i-pause { display: block; }
-.about-avatar__bar { flex: 1; height: 2px; background: color-mix(in srgb, currentColor 20%, transparent); cursor: pointer; position: relative; }
-.about-avatar__bar::before { content: ""; position: absolute; inset: -8px 0; }
-.about-avatar__bar span { position: absolute; inset: 0; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; }
-.about-avatar__time { font-size: 11px; min-width: 3.2em; text-align: right; }
+.about-avatar.is-playing .about-avatar__stage video { opacity: 1; }
+/* herramientas: Premiere Pro, Procreate e IA generativa en la segunda línea (en ordenador) */
+.tools__br { flex-basis: 100%; height: 0; margin-top: -6px; }
+@media (max-width: 700px) { .tools__br { display: none; } }

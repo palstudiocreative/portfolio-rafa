@@ -129,20 +129,12 @@
         <h2 class="visually-hidden">Sobre mí</h2>
           <!-- «Sobre mí» con la misma trama de puntos que el nombre, en naranja -->
           <canvas class="about-hero__canvas" id="about-canvas" aria-hidden="true" data-cursor-hide></canvas>
-          <!-- avatar: foto fija → vídeo en reposo (bucle) → vídeo hablando al pulsar play -->
-          <figure class="about-avatar" data-idle="img/sobre/reposo.mp4" data-talk="img/sobre/habla.mp4">
+          <!-- avatar: vídeo en bucle (Artlist); la imagen se ve mientras carga -->
+          <figure class="about-avatar">
             <div class="about-avatar__stage">
-              <img src="img/sobre/avatar.webp" alt="Avatar ilustrado de Rafael Palacios trabajando con su portátil" width="1146" height="1142" loading="lazy" decoding="async">
-              <canvas class="about-avatar__eyes" aria-hidden="true"></canvas>
+              <img src="img/sobre/avatar-poster.jpg" alt="Avatar ilustrado de Rafael Palacios trabajando con su portátil" width="640" height="640" loading="lazy" decoding="async">
+              <video src="img/sobre/avatar-bucle.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
             </div>
-            <figcaption class="about-avatar__player" hidden>
-              <button class="about-avatar__play" type="button" aria-label="Reproducir">
-                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>
-                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>
-              </button>
-              <div class="about-avatar__bar" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-              <span class="about-avatar__time mono">0:00</span>
-            </figcaption>
           </figure>
       </div>
 
@@ -162,7 +154,9 @@
           <p style="margin:0 0 6px;color:var(--muted)">Herramientas</p>
           <div class="tools">
             <span class="tag mono">Illustrator</span><span class="tag mono">Photoshop</span><span class="tag mono">InDesign</span>
-            <span class="tag mono">After Effects</span><span class="tag mono">Premiere Pro</span><span class="tag mono">Procreate</span>
+            <span class="tag mono">After Effects</span>
+            <span class="tools__br" aria-hidden="true"></span>
+            <span class="tag mono">Premiere Pro</span><span class="tag mono">Procreate</span>
             <span class="tag mono">IA generativa</span>
           </div>
           <p style="margin:30px 0 6px;color:var(--muted)">Idiomas</p>

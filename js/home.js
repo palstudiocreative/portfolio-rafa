@@ -5,7 +5,6 @@
 
 import { initShell, wipeAttrs, PROJECTS, gsap, ScrollTrigger, SplitText, isTouch, reduceMotion, lenis, revealChars, revealLines } from "./main.js";
 import { createHalftone } from "./halftone.js";
-import { initAvatarEyes } from "./avatar-eyes.js";
 
 // ¿venimos de otra página con la cortina? (hay que mirarlo antes de initShell)
 const arrived = document.documentElement.classList.contains("is-arriving");
@@ -294,7 +293,6 @@ gsap.from(".studio__ui > *, .studio__info > *", {
     // ya formado desde el principio: sin entrada, solo reacciona al pasar el ratón
     ht.assemble = 1;
     ht.init();
-    initAvatar(about.querySelector(".about-avatar"));
     revealLines(about.querySelector(".about-lead"), { scrollTrigger: { trigger: about.querySelector(".about-lead"), start: "top 85%" } });
     about.querySelectorAll(".cv li").forEach((li) =>
       gsap.from(li, { opacity: 0, y: 20, duration: 1, ease: "expo.out", scrollTrigger: { trigger: li, start: "top 92%" } })
@@ -302,61 +300,19 @@ gsap.from(".studio__ui > *, .studio__info > *", {
   }
 }
 
-/* ---------- Avatar que habla ---------- */
-// Mientras no estén los vídeos se queda la imagen fija (con su respiración).
-// Con reposo.mp4: bucle mudo. Con habla.mp4: botón de play + barra de tiempo.
-async function initAvatar(fig) {
-  if (!fig) return;
-  const stage = fig.querySelector(".about-avatar__stage");
-  if (!reduceMotion) initAvatarEyes(stage.querySelector("img"), stage.querySelector(".about-avatar__eyes"));
-  const exists = (u) => fetch(u, { method: "HEAD" }).then((r) => r.ok && /video/.test(r.headers.get("content-type") || "")).catch(() => false);
-  const mk = (src, opts) => {
-    const v = document.createElement("video");
-    Object.assign(v, { src, playsInline: true, preload: "metadata", ...opts });
-    v.setAttribute("playsinline", "");
-    stage.appendChild(v);
-    return v;
-  };
-  const [hasIdle, hasTalk] = await Promise.all([exists(fig.dataset.idle), exists(fig.dataset.talk)]);
-  let idle = null;
-  if (hasIdle) {
-    idle = mk(fig.dataset.idle, { muted: true, loop: true, autoplay: true, className: "is-idle" });
-    idle.addEventListener("playing", () => fig.classList.add("has-video"), { once: true });
+/* ---------- Avatar en vídeo ---------- */
+// Se reproduce UNA sola vez, cuando el apartado está bien a la vista.
+// El vídeo empieza y acaba en el mismo fotograma, así que se queda quieto sin salto.
+{
+  const fig = document.querySelector(".about-avatar");
+  const v = fig?.querySelector("video");
+  if (v && !reduceMotion) {
+    v.addEventListener("playing", () => fig.classList.add("is-playing"), { once: true });
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      v.play().catch(() => {});
+    }, { threshold: 0.6 });
+    io.observe(fig);
   }
-  if (!hasTalk) return;
-  const talk = mk(fig.dataset.talk, { className: "is-talk" });
-  const player = fig.querySelector(".about-avatar__player");
-  const btn = player.querySelector(".about-avatar__play");
-  const bar = player.querySelector(".about-avatar__bar");
-  const fill = bar.querySelector("span");
-  const time = player.querySelector(".about-avatar__time");
-  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-  player.hidden = false;
-  talk.addEventListener("loadedmetadata", () => (time.textContent = fmt(talk.duration)));
-  const setState = (on) => {
-    fig.classList.toggle("is-talking", on);
-    btn.setAttribute("aria-label", on ? "Pausar" : "Reproducir");
-  };
-  btn.addEventListener("click", () => {
-    if (talk.paused) {
-      if (talk.ended) talk.currentTime = 0;
-      talk.play();
-    } else talk.pause();
-  });
-  talk.addEventListener("play", () => { setState(true); idle?.pause(); });
-  talk.addEventListener("pause", () => { setState(false); idle?.play().catch(() => {}); });
-  talk.addEventListener("ended", () => { talk.currentTime = 0; fill.style.transform = "scaleX(0)"; time.textContent = fmt(talk.duration); });
-  talk.addEventListener("timeupdate", () => {
-    const p = talk.duration ? talk.currentTime / talk.duration : 0;
-    fill.style.transform = `scaleX(${p})`;
-    bar.setAttribute("aria-valuenow", Math.round(p * 100));
-    time.textContent = fmt(talk.currentTime);
-  });
-  // clic en la barra para saltar
-  bar.addEventListener("click", (e) => {
-    const r = bar.getBoundingClientRect();
-    if (talk.duration) talk.currentTime = ((e.clientX - r.left) / r.width) * talk.duration;
-  });
-  // si se va de la pantalla, se pausa
-  new IntersectionObserver(([en]) => { if (!en.isIntersecting && !talk.paused) talk.pause(); }).observe(fig);
 }
