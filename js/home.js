@@ -299,20 +299,3 @@ gsap.from(".studio__ui > *, .studio__info > *", {
     );
   }
 }
-
-/* ---------- Avatar en vídeo ---------- */
-// Se reproduce UNA sola vez, cuando el apartado está bien a la vista.
-// El vídeo empieza y acaba en el mismo fotograma, así que se queda quieto sin salto.
-{
-  const fig = document.querySelector(".about-avatar");
-  const v = fig?.querySelector("video");
-  if (v && !reduceMotion) {
-    v.addEventListener("playing", () => fig.classList.add("is-playing"), { once: true });
-    const io = new IntersectionObserver(([en]) => {
-      if (!en.isIntersecting) return;
-      io.disconnect();
-      v.play().catch(() => {});
-    }, { threshold: 0.6 });
-    io.observe(fig);
-  }
-}
