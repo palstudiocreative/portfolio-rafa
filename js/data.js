@@ -158,7 +158,7 @@ window.PROJECTS = [
         type: "mosaic",
         mobile: false, // en el teléfono no se muestra
         items: [
-          { src: "img/mosa-club/cartel-muro.webp", col: "1 / span 7" },
+          { src: "img/mosa-club/cartel-entrena.webp", col: "1 / span 7" },
           { src: "img/mosa-club/c-mockup.webp", col: "9 / span 4", y: "12vh" },
         ],
       },
