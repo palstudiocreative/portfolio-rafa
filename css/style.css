@@ -2471,3 +2471,6 @@ html, body { overflow-x: clip; }
   /* Juegos: el título de la ficha más grande */
   .p-hero__minilogo.is-wide { width: min(270px, 100%); }
 }
+
+/* Sobre mí dentro de la portada */
+.about-full .about-hero { padding-top: clamp(90px, 12vw, 180px); }

@@ -37,7 +37,7 @@ function header(page) {
     <nav class="header__nav" aria-label="Principal">
       <a href="index.html#trabajos" ${page === "home" ? 'data-anchor' : ""}>Trabajos<sup>(${pad(PROJECTS.length)})</sup></a>
       <a href="index.html#estudio" ${page === "home" ? 'data-anchor' : ""}>PAL Studio</a>
-      <a href="sobre.html" data-wipe="Sobre mí" ${page === "about" ? 'aria-current="page"' : ""}>Sobre mí</a>
+      <a href="index.html#sobre" ${page === "home" ? 'data-anchor' : ""}>Sobre mí</a>
     </nav>
     <div class="header__meta">
       <span class="clock">ESP <span data-clock>--:--:--</span></span>
@@ -53,7 +53,7 @@ function header(page) {
     <div>
       <a class="display" href="index.html#trabajos">Trabajos</a>
       <a class="display" href="index.html#estudio">Estudio</a>
-      <a class="display" href="sobre.html">Sobre mí</a>
+      <a class="display" href="index.html#sobre">Sobre mí</a>
     </div>
     <div class="mono">${SITE.email}<br>@${SITE.instagram}</div>`;
   document.body.append(nav);
@@ -68,6 +68,7 @@ function header(page) {
     a.addEventListener("click", () => {
       nav.classList.remove("is-open");
       btn.textContent = "Menú";
+      btn.setAttribute("aria-expanded", "false");
       lenis?.start();
     })
   );

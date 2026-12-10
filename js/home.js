@@ -3,7 +3,7 @@
    Omnia y PAL Studio.
    ========================================================================== */
 
-import { initShell, wipeAttrs, PROJECTS, gsap, ScrollTrigger, SplitText, isTouch, reduceMotion, lenis } from "./main.js";
+import { initShell, wipeAttrs, PROJECTS, gsap, ScrollTrigger, SplitText, isTouch, reduceMotion, lenis, revealChars, revealLines } from "./main.js";
 import { createHalftone } from "./halftone.js";
 
 // ¿venimos de otra página con la cortina? (hay que mirarlo antes de initShell)
@@ -281,3 +281,15 @@ gsap.from(".studio__ui > *, .studio__info > *", {
   ease: "expo.out",
   scrollTrigger: { trigger: studio, start: "top 40%" },
 });
+
+/* ---------- Sobre mí (dentro de la portada) ---------- */
+{
+  const about = document.querySelector(".about-full");
+  if (about) {
+    revealChars(about.querySelector(".about-hero__title"), { scrollTrigger: { trigger: about, start: "top 75%" } });
+    revealLines(about.querySelector(".about-lead"), { scrollTrigger: { trigger: about.querySelector(".about-lead"), start: "top 85%" } });
+    about.querySelectorAll(".cv li").forEach((li) =>
+      gsap.from(li, { opacity: 0, y: 20, duration: 1, ease: "expo.out", scrollTrigger: { trigger: li, start: "top 92%" } })
+    );
+  }
+}
