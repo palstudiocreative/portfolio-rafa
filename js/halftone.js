@@ -18,7 +18,7 @@ export function dustRand(seed = 20260) {
 }
 export const dustClock = () => (Date.now() % 1e7) / 1000;
 
-export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align = "alternate", top: topOpt, bottom: bottomOpt, saveN = true, lineGap: gapOpt, overlap: overlapOpt, padX: padOpt } = {}) {
+export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align = "alternate", top: topOpt, bottom: bottomOpt, saveN = true, lineGap: gapOpt, overlap: overlapOpt, padX: padOpt, onLayout } = {}) {
   const ctx = canvas.getContext("2d");
   const off = document.createElement("canvas");
   const octx = off.getContext("2d", { willReadFrequently: true });
@@ -88,6 +88,8 @@ export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align =
     octx.font = `ultra-condensed 900 ${size}px Archivo`;
     const blockH = size * (0.78 + lineGap * (lines.length - 1));
     const y0 = top + (H - top - bottom - blockH) / 2 + size * 0.78;
+    // ancho real del texto dibujado (Safari no estrecha la letra en el lienzo igual que Chrome)
+    if (onLayout) onLayout({ right: cell + padX + Math.max(...lines.map((l) => lineWidth(l, size, overlap) - size * overlap)) });
     lines.forEach((line, i) => {
       const lw = lineWidth(line, size, overlap);
       const x = align === "left" || i % 2 === 0 ? padX : W - padX - lw;
