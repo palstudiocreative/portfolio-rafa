@@ -386,14 +386,21 @@ function grain() {
 
 // Títulos: cada línea sube desde una máscara
 export function revealLines(el, opts = {}) {
-  const split = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "line" });
-  return gsap.from(split.lines, {
-    yPercent: 110,
-    duration: 1.2,
-    ease: "expo.out",
-    stagger: 0.08,
-    ...opts,
-  });
+  if (!el) return;
+  // se parte en líneas cuando la tipografía YA ha cargado: si no, las líneas
+  // se miden con otra letra y quedan cortadas en sitios raros (pasaba en Safari)
+  el.style.visibility = "hidden";
+  const go = () => {
+    // autoSplit: si cambia el ancho (o la letra termina de cargar) se vuelve a partir bien
+    SplitText.create(el, {
+      type: "lines", mask: "lines", linesClass: "line", autoSplit: true,
+      onSplit: (self) => {
+        el.style.visibility = "";
+        return gsap.from(self.lines, { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.08, ...opts });
+      },
+    });
+  };
+  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(go);
 }
 
 // Letras: cada carácter sube desde una máscara

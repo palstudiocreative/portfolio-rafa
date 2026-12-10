@@ -2479,3 +2479,5 @@ html, body { overflow-x: clip; }
 .about-full .about-lead { margin-bottom: 0.6em; }
 .about-full .cv h3 { margin-top: 32px; }
 .about-full .cv h3:first-child { margin-top: 0; }
+/* que no se corte la tilde de «MÍ» */
+.about-hero__title > div { padding-top: 0.24em; margin-top: -0.24em; }
