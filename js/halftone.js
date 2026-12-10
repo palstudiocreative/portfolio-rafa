@@ -18,7 +18,7 @@ export function dustRand(seed = 20260) {
 }
 export const dustClock = () => (Date.now() % 1e7) / 1000;
 
-export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align = "alternate", top: topOpt, bottom: bottomOpt, saveN = true } = {}) {
+export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align = "alternate", top: topOpt, bottom: bottomOpt, saveN = true, lineGap: gapOpt, overlap: overlapOpt, padX: padOpt } = {}) {
   const ctx = canvas.getContext("2d");
   const off = document.createElement("canvas");
   const octx = off.getContext("2d", { willReadFrequently: true });
@@ -71,12 +71,12 @@ export function createHalftone(canvas, { lines = ["Rafael", "Palacios"], align =
     octx.fillStyle = "#000";
     octx.textBaseline = "alphabetic";
 
-    const overlap = mobile ? 0.03 : 0.085; // cuánto se montan las letras (en móvil menos, para que se lea)
-    const padX = Math.max(14, W * 0.02);
+    const overlap = overlapOpt ?? (mobile ? 0.03 : 0.085); // cuánto se montan las letras (en móvil menos, para que se lea)
+    const padX = padOpt ?? Math.max(14, W * 0.02);
     const top = topOpt ?? (mobile ? 70 : 74);
     const bottom = bottomOpt ?? (mobile ? 110 : 120);
     const avail = W - padX * 2;
-    const lineGap = 0.94; // interlineado: las dos líneas no llegan a tocarse
+    const lineGap = gapOpt ?? 0.94; // interlineado: las dos líneas no llegan a tocarse
 
     octx.font = `ultra-condensed 900 100px Archivo`;
     const widest = Math.max(...lines.map((l) => lineWidth(l, 100, overlap)));

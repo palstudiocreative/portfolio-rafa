@@ -287,7 +287,7 @@ gsap.from(".studio__ui > *, .studio__info > *", {
   const about = document.querySelector(".about-full");
   if (about) {
     // título con trama de puntos naranja
-    const ht = createHalftone(about.querySelector("#about-canvas"), { lines: ["Sobre", "mí"], align: "left", top: 4, bottom: 4, saveN: false });
+    const ht = createHalftone(about.querySelector("#about-canvas"), { lines: ["SOBRE", "MÍ"], align: "left", top: 4, bottom: 4, saveN: false, lineGap: 1.08, overlap: 0.02, padX: 0 });
     ht.color = getComputedStyle(document.documentElement).getPropertyValue("--red").trim() || "#e8361c";
     // ya formado desde el principio: sin entrada, solo reacciona al pasar el ratón
     ht.assemble = 1;
