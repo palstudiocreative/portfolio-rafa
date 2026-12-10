@@ -1,5 +1,6 @@
 {
   "framework": null,
   "installCommand": "echo sin-instalacion",
-  "buildCommand": "echo web-estatica"
+  "buildCommand": "echo web-estatica",
+  "outputDirectory": "."
 }
