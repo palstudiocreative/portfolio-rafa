@@ -299,25 +299,3 @@ gsap.from(".studio__ui > *, .studio__info > *", {
     );
   }
 }
-/* ---------- Ilustración: se mueve un poco con el ratón (la trama al revés, efecto profundidad) ---------- */
-{
-  const fig = document.querySelector(".about-avatar");
-  const hero = document.querySelector(".about-full .about-hero");
-  if (fig && hero && !isTouch && !reduceMotion) {
-    const o = { x: 0, y: 0 };
-    const set = () => {
-      fig.style.setProperty("--fx", `${o.x * 10}px`);
-      fig.style.setProperty("--fy", `${o.y * 6}px`);
-      fig.style.setProperty("--fr", `${o.x * 1.2}deg`);
-      fig.style.setProperty("--bx", `${-o.x * 16}px`);
-      fig.style.setProperty("--by", `${-o.y * 10}px`);
-    };
-    hero.addEventListener("pointermove", (e) => {
-      const r = fig.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2)));
-      const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2)));
-      gsap.to(o, { x, y, duration: 1.2, ease: "power3.out", overwrite: true, onUpdate: set });
-    });
-    hero.addEventListener("pointerleave", () => gsap.to(o, { x: 0, y: 0, duration: 1.4, ease: "power3.out", overwrite: true, onUpdate: set }));
-  }
-}

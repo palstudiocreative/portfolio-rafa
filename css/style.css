@@ -2483,40 +2483,9 @@ html, body { overflow-x: clip; }
 .about-hero__title > div { padding-top: 0.24em; margin-top: -0.24em; }
 /* «Sobre mí» en trama de puntos naranja */
 .about-hero__canvas { display: block; width: 100%; height: clamp(150px, 27vw, 400px); touch-action: pan-y; }
-/* avatar a la derecha de «Sobre mí», fundido con el fondo */
-.about-full .about-hero { position: relative; }
-.about-avatar {
-  /* centrado entre el final de «SOBRE» y el borde derecho, a la altura del título.
-     --th = alto del título (el mismo que el lienzo); «SOBRE» mide ≈ 1,12 × --th */
-  --th: clamp(150px, 27vw, 400px);
-  position: absolute; margin: 0; pointer-events: none;
-  left: calc((var(--title-r, calc(1.12 * var(--th))) + 100%) / 2);
-  top: calc(clamp(70px, 7vw, 110px) + var(--th) / 2);
-  transform: translate(-50%, -50%);
-  width: clamp(150px, 23vw, 340px);
-}
-.about-avatar img { display: block; width: 100%; height: auto; }
 
-@media (max-width: 700px) {
-  .about-avatar { position: relative; left: auto; top: auto; transform: none; width: 82%; margin: 24px auto 0; }
-}
+
 
 /* herramientas: Premiere Pro, Procreate e IA generativa en la segunda línea (en ordenador) */
 .tools__br { flex-basis: 100%; height: 0; margin-top: -6px; }
 @media (max-width: 700px) { .tools__br { display: none; } }
-/* ilustración: disco de trama naranja detrás (como el título) + sombra en la mesa */
-.about-avatar img { position: relative; z-index: 1; }
-.about-avatar::before {
-  content: ""; position: absolute; z-index: 0;
-  left: 50%; top: 44%; width: 92%; aspect-ratio: 1; translate: -50% -50%;
-  background: radial-gradient(circle, var(--red) 1.7px, transparent 2.1px) 0 0 / 9px 9px;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, rgba(0,0,0,.35) 80%, transparent 100%);
-          mask-image: radial-gradient(closest-side, #000 55%, rgba(0,0,0,.35) 80%, transparent 100%);
-  transform: translate3d(var(--bx, 0px), var(--by, 0px), 0);
-}
-.about-avatar::after {
-  content: ""; position: absolute; z-index: 0; left: 6%; right: 6%; bottom: 1%; height: 9%;
-  background: radial-gradient(closest-side, rgba(40, 25, 15, .22), transparent);
-  filter: blur(6px);
-}
-.about-avatar img { transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0) rotate(var(--fr, 0deg)); }
