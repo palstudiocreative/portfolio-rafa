@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyecto — Rafael Palacios</title>
+  <meta name="theme-color" content="#eeece6">
+  <link rel="icon" href="img/brand/pal-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    if (sessionStorage.getItem("wipe")) {
+      document.documentElement.classList.add("is-arriving");
+      var c = (sessionStorage.getItem("wipe-color") || "").split("|");
+      if (c[0]) document.documentElement.style.setProperty("--wipe-bg", c[0]);
+      // los colores del proyecto desde el primer instante (sin destello claro)
+      if (c[0]) document.documentElement.style.setProperty("--bg", c[0]);
+      if (c[1]) document.documentElement.style.setProperty("--fg", c[1]);
+    }
+  </script>
+</head>
+<body id="top">
+  <script>
+    // la cortina de llegada se pinta ya en el primer instante: sin pantallazo blanco
+    (function () {
+      if (!document.documentElement.classList.contains("is-arriving")) return;
+      var w = document.createElement("div"), t = document.createElement("div");
+      w.className = "wipe"; t.className = "wipe__title display";
+      var c = (sessionStorage.getItem("wipe-color") || "").split("|");
+      if (c[0]) w.style.background = c[0];
+      if (c[1]) w.style.color = c[1];
+      var l = (sessionStorage.getItem("wipe-logo") || "").split("|");
+      if (l[0]) t.innerHTML = '<span class="logo-mask wipe__logo" style="--logo:url(\'' + l[0] + '\');--ratio:' + (l[1] || 5) + '"></span>';
+      else {
+        var lb = sessionStorage.getItem("wipe-title") || "";
+        if (lb.indexOf("<br>") > -1) t.innerHTML = lb; else t.textContent = lb;
+      }
+      t.dataset.font = sessionStorage.getItem("wipe-font") || "";
+      w.appendChild(t); document.body.appendChild(w);
+    })();
+  </script>
+  <main id="project"></main>
+  <div data-footer></div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/SplitText.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script type="module" src="js/project.js"></script>
+</body>
+</html>

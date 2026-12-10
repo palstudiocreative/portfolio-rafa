@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafael Palacios — Diseñador gráfico</title>
+  <meta name="description" content="Portfolio de Rafael Palacios, diseñador gráfico en Zaragoza. Branding, cartelería, diseño editorial, dirección de arte e IA aplicada.">
+  <meta name="theme-color" content="#0c0c0b">
+  <link rel="icon" href="img/brand/pal-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    if (sessionStorage.getItem("wipe")) document.documentElement.classList.add("is-arriving");
+    // (la entrada oscura con carga ya no se usa: siempre fondo naranja y puntos negros que se juntan)
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three/three.module.js", "three/addons/": "./js/vendor/three/" } }
+  </script>
+</head>
+<body id="top">
+  <script>
+    // la cortina de llegada se pinta ya en el primer instante: sin pantallazo blanco
+    (function () {
+      if (!document.documentElement.classList.contains("is-arriving")) return;
+      var w = document.createElement("div"), t = document.createElement("div");
+      w.className = "wipe"; t.className = "wipe__title display";
+      var c = (sessionStorage.getItem("wipe-color") || "").split("|");
+      if (c[0]) w.style.background = c[0];
+      if (c[1]) w.style.color = c[1];
+      var l = (sessionStorage.getItem("wipe-logo") || "").split("|");
+      if (l[0]) t.innerHTML = '<span class="logo-mask wipe__logo" style="--logo:url(\'' + l[0] + '\');--ratio:' + (l[1] || 5) + '"></span>';
+      else {
+        var lb = sessionStorage.getItem("wipe-title") || "";
+        if (lb.indexOf("<br>") > -1) t.innerHTML = lb; else t.textContent = lb;
+      }
+      t.dataset.font = sessionStorage.getItem("wipe-font") || "";
+      w.appendChild(t); document.body.appendChild(w);
+      // si vienes pulsando el nombre: el polvo de puntos se pinta ya aquí, sin
+      // esperar a los scripts (si no, hay un parpadeo naranja sin puntos).
+      // Es el mismo polvo que js/halftone.js (misma semilla, número y reloj).
+      if (!sessionStorage.getItem("wipe-home")) return;
+      w.style.background = "var(--red)";
+      var cv = document.createElement("canvas"); cv.className = "wipe__dust0";
+      var W = document.documentElement.clientWidth, H = Math.max(560, innerHeight), dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.style.cssText = "position:absolute;left:0;top:0;width:" + W + "px;height:" + H + "px";
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); w.appendChild(cv);
+      var x = cv.getContext("2d"), cell = Math.max(4, Math.round(W / (W < 700 ? 96 : 160))), maxR = cell * 0.64;
+      var n = 0; try { n = +localStorage.getItem("dustN-" + Math.round(W) + "x" + Math.round(H)) || 0; } catch (e) {}
+      if (!n) n = Math.round((W / cell) * (H / cell) * 0.4);
+      var seed = 20260, rnd = function () { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; var q = Math.imul(seed ^ (seed >>> 15), 1 | seed); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+      var P = new Float32Array(n * 3);
+      for (var i = 0; i < n; i++) { P[i * 3 + 2] = rnd(); P[i * 3] = rnd() * W; P[i * 3 + 1] = rnd() * H; }
+      var raf = 0, draw = function () {
+        var tt = (Date.now() % 1e7) / 1000;
+        x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); x.fillStyle = "#111110"; x.beginPath();
+        for (var i = 0; i < n; i++) {
+          var sd = P[i * 3 + 2], r = maxR * (0.18 + 0.2 * (0.5 + 0.5 * Math.sin(tt * 3 + sd * 50)));
+          if (r < 0.25) continue;
+          var px = P[i * 3] + Math.sin(tt * 0.6 + sd * 30) * 14, py = P[i * 3 + 1] + Math.cos(tt * 0.5 + sd * 20) * 14;
+          x.moveTo(px + r, py); x.arc(px, py, r, 0, 6.2832);
+        }
+        x.fill(); raf = requestAnimationFrame(draw);
+      };
+      draw();
+      window.__dust0Stop = function () { cancelAnimationFrame(raf); cv.remove(); };
+    })();
+  </script>
+  <main>
+    <!-- HERO: el nombre en trama -->
+    <section class="hero" aria-label="Presentación">
+      <h1 class="visually-hidden">Rafael Palacios, diseñador gráfico</h1>
+      <div class="hero__flood" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="hero-canvas" data-cursor-hide></canvas>
+      <div class="hero__loading mono" aria-hidden="true"><span>Rafael Palacios — Portfolio ©2026</span><span>Cargando <b id="load-pct">00</b>%</span></div>
+      <span class="hero__hint mono">Pasa el ratón por el nombre</span>
+      <div class="hero__grid mono">
+        <div>Diseñador gráfico<br>Zaragoza — ES</div>
+        <div>Branding, cartelería, diseño editorial,<br>dirección de arte e IA aplicada</div>
+        <div>Portfolio 2022—2026<br>↓ Desliza</div>
+      </div>
+    </section>
+
+    <!-- MANIFIESTO -->
+    <section class="statement">
+      <span class="statement__label mono">(Sobre mi trabajo)</span>
+      <p class="statement__text">
+        Diseño marcas, carteles y publicaciones que se entienden de un vistazo y <em>se quedan</em> después.
+        Me muevo entre lo editorial y lo emocional: sistemas claros, imágenes con carácter
+        y la obsesión por que cada detalle tenga una&nbsp;razón.
+      </p>
+    </section>
+
+    <!-- TRABAJO SELECCIONADO: pieza 3D -->
+    <section class="works dark" id="trabajos">
+      <div class="works__stage" id="works-stage"></div>
+      <div class="works__ui">
+        <div class="works__head mono">
+          <span>(Trabajo seleccionado)</span>
+          <span id="works-count">(06) Proyectos<br>2024 — 2026</span>
+        </div>
+        <ol class="works__list mono" id="works-list"></ol>
+        <h2 class="visually-hidden">Trabajo seleccionado</h2>
+        <div class="works__info">
+          <div class="works__card" id="works-card" aria-live="polite"></div>
+        </div>
+        <div class="works__foot mono">
+          <span class="works__hint">Haz scroll o arrastra para girar · Clic en una cara para entrar</span>
+          <span class="works__progress"><i id="works-bar"></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ (resumen) -->
+    <section class="about-home" id="sobre">
+      <span class="about-home__label mono">(Sobre mí)</span>
+      <p class="about-home__lead">
+        Soy Rafael Palacios, diseñador gráfico en Zaragoza. Me formé en el Centro Superior de Diseño Hacer Creativo
+        y empecé en <em>Omnia</em>, donde entré de prácticas y acabé contratado. Hoy combino ese oficio con
+        <em>PAL Studio</em>, mi estudio creativo.
+      </p>
+      <div class="about-home__cols mono">
+        <div>
+          <h3>(Experiencia)</h3>
+          <p><b>Diseñador gráfico</b> — Agencia Creativa Omnia, 2026</p>
+          <p><b>Proyecto Hexagonal</b> — con Gema Rupérez, 2024</p>
+          <p><b>Cartel Premios Simón</b> — Gala 2023</p>
+        </div>
+        <div>
+          <h3>(Formación)</h3>
+          <p><b>Grado en Diseño Gráfico</b> — Hacer Creativo, 2022—2026</p>
+          <p><b>Bachillerato de Artes</b> — EASDI Corella, 2020—2022</p>
+        </div>
+        <div>
+          <h3>(Herramientas)</h3>
+          <p>Illustrator · Photoshop · InDesign · After Effects · Premiere Pro · Procreate · IA generativa</p>
+          <p><a class="btn" href="sobre.html" data-wipe="Sobre mí">Más sobre mí ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAL STUDIO -->
+    <section class="studio" id="estudio">
+      <!-- el 3D tiene su pantalla para él solo; los textos van debajo -->
+      <div class="studio__stage">
+        <div class="studio__canvas" id="pal-canvas" data-cursor="Clic / arrastra"></div>
+        <div class="studio__ui">
+          <span class="studio__kicker mono">(Estudio creativo)<br>PAL Studio</span>
+          <span class="studio__count mono">Acabado<br><span id="finish-name">01 / Cromo</span></span>
+        </div>
+        <span class="studio__hint mono">Arrastra para girar · Clic para cambiar el acabado</span>
+      </div>
+      <div class="studio__info">
+        <div class="studio__copy">
+          <p>Mi estudio. Branding, contenido visual y dirección creativa para marcas que tienen algo que decir.</p>
+          <p class="studio__more">Acompaño a marcas desde el nombre y la identidad hasta las piezas del día a día: redes, campañas, packaging y contenido generado con IA. Proyectos a medida, trato directo.</p>
+          <ul class="studio__services mono"><li>Identidad visual</li><li>Contenido para redes</li><li>Dirección creativa</li><li>Campañas e IA</li></ul>
+        </div>
+        <div class="studio__links mono">
+          <p class="studio__reply">¿Tienes un proyecto en mente?<br class="br-desk"> Respondo en 24–48 h</p>
+          <a class="btn" href="https://instagram.com/palstudio.creative" target="_blank" rel="noopener">@palstudio.creative ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/SplitText.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
