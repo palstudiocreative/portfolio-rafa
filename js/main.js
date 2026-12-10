@@ -290,6 +290,9 @@ function transitions() {
         gsap.to(wipe, { autoAlpha: 0, duration: 0.35, ease: "power1.out", onComplete: () => { stop(); gsap.set(wipe, { yPercent: 100, autoAlpha: 1 }); } });
       };
       setTimeout(window.__homeWipe, 2500);
+    } else if (matchMedia("(max-width: 700px)").matches) {
+      // teléfono: la cortina se funde en vez de subir (sin saltos al entrar)
+      gsap.to(wipe, { autoAlpha: 0, duration: 0.6, delay: 0.1, ease: "power1.out", onComplete: () => gsap.set(wipe, { yPercent: 100, autoAlpha: 1 }) });
     } else gsap.to(wipe, {
       yPercent: -100,
       duration: 1.1,
@@ -318,6 +321,13 @@ function transitions() {
     if (url.href === location.href) return;
 
     e.preventDefault();
+    { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.dataset.own = m.getAttribute("content"); document.documentElement.dataset.ownBg = document.documentElement.style.background; }
+    // las barras del navegador cambian de color a la vez que la cortina
+    const toBg = a.hasAttribute("data-wipe-home") ? getComputedStyle(document.documentElement).getPropertyValue("--red").trim() : (a.dataset.wipeColor || "").split("|")[0];
+    if (toBg) {
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", toBg);
+      document.documentElement.style.background = toBg;
+    }
     const label = a.dataset.wipe || a.querySelector("[data-title]")?.textContent || "";
     setTitle(label, a.dataset.wipeLogo, a.dataset.wipeFont);
     paint(a.dataset.wipeColor);
@@ -354,7 +364,12 @@ function transitions() {
 
   // Volver atrás con la caché del navegador
   addEventListener("pageshow", (e) => {
-    if (e.persisted) { gsap.set(wipe, { yPercent: 100, autoAlpha: 1 }); wipe.querySelectorAll(".wipe__dust").forEach((c) => c.remove()); }
+    if (e.persisted) {
+      // al volver atrás: las barras recuperan el color de esta página
+      const m = document.querySelector('meta[name="theme-color"]');
+      if (m && m.dataset.own) m.setAttribute("content", m.dataset.own);
+      document.documentElement.style.background = document.documentElement.dataset.ownBg || "";
+      gsap.set(wipe, { yPercent: 100, autoAlpha: 1 }); wipe.querySelectorAll(".wipe__dust").forEach((c) => c.remove()); }
   });
 }
 

@@ -2462,3 +2462,12 @@ html, body { overflow-x: clip; }
   /* PAL: sin la mano de «arrastrar» */
   .studio__stage, .studio__stage * { cursor: auto !important; }
 }
+@media (max-width: 700px) {
+  /* moldoLab: botón de sonido solo con el símbolo */
+  .p-cover__sound .p-cover__sound-label { display: none; }
+  .p-cover__sound { padding: 10px 12px; gap: 0; left: 12px; bottom: 12px; }
+  /* moldoLab, Aplicaciones: texto algo más pequeño (no se parte «publicaciones de producto») */
+  .b-casc__body { font-size: 14.5px; }
+  /* Juegos: el título de la ficha más grande */
+  .p-hero__minilogo.is-wide { width: min(270px, 100%); }
+}

@@ -29,6 +29,11 @@
       // los colores del proyecto desde el primer instante (sin destello claro)
       if (c[0]) document.documentElement.style.setProperty("--bg", c[0]);
       if (c[1]) document.documentElement.style.setProperty("--fg", c[1]);
+      // barras del navegador (arriba y abajo) ya del color del proyecto
+      if (c[0]) {
+        document.documentElement.style.background = c[0];
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", c[0]);
+      }
     }
   </script>
 </head>

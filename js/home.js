@@ -124,7 +124,8 @@ if (intro) {
 }
 
 // el hero se va hacia arriba más despacio que la página
-gsap.to("#hero-canvas", {
+// (en el teléfono se queda fijo)
+if (!matchMedia("(max-width: 700px)").matches) gsap.to("#hero-canvas", {
   yPercent: 30,
   ease: "none",
   scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },

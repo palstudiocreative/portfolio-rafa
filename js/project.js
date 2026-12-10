@@ -18,6 +18,7 @@ const root = document.documentElement.style;
 root.setProperty("--bg", th.bg);
 root.setProperty("--fg", th.fg);
 root.setProperty("--accent", th.accent);
+root.background = th.bg; // también detrás de las barras del navegador
 document.body.classList.add("is-themed");
 if (p.font) document.body.dataset.font = p.font;
 document.querySelector('meta[name="theme-color"]')?.setAttribute("content", th.bg);
@@ -319,7 +320,7 @@ function cover() {
     ? `<video class="p-cover__media" src="${p.video}" poster="${p.cover}" muted loop playsinline autoplay></video>`
     : `<img class="p-cover__media" src="${p.cover}" alt="${p.title}">`;
   const sound = p.coverSound
-    ? `<button class="p-cover__sound mono" type="button" aria-pressed="false"><span class="p-cover__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="p-cover__sound-label">Activar sonido</span></button>`
+    ? `<button class="p-cover__sound mono" type="button" aria-pressed="false" aria-label="Sonido"><span class="p-cover__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="p-cover__sound-label">Activar sonido</span></button>`
     : "";
   const note = p.coverNote
     ? `<div class="p-cover__note"><h3 class="mono">(${p.coverNote.title})</h3><p>${p.coverNote.body}</p></div>`
@@ -339,7 +340,7 @@ document.querySelector("#project").innerHTML = `
   <section class="p-hero ${p.logo ? "is-logo" : ""}">
     ${heroTitle}
     <div class="p-hero__row mono">
-      <div class="p-hero__mark">${p.logo ? logo(isPhone && p.miniLogoPhone ? p.miniLogoPhone : p.logo, "p-hero__minilogo") : `<span class="k">Proyecto</span>${p.title}`}</div>
+      <div class="p-hero__mark">${p.logo ? logo(isPhone && p.miniLogoPhone ? p.miniLogoPhone : p.logo, (p.logoRatio > 8 ? "p-hero__minilogo is-wide" : "p-hero__minilogo")) : `<span class="k">Proyecto</span>${p.title}`}</div>
       <div><span class="k">Proyecto</span>${pad(idx + 1)} / ${pad(PROJECTS.length)}</div>
       <div><span class="k">Cliente</span>${p.client}</div>
       <div><span class="k">Disciplina</span>${p.category}</div>
@@ -373,7 +374,7 @@ document.querySelector("#project").innerHTML = `
 
 const arriving = document.documentElement.classList.contains("is-arriving");
 initShell("project");
-const t0 = arriving ? 0.75 : 0.2;
+const t0 = arriving ? (isPhone ? 0.45 : 0.75) : 0.2;
 
 /* ---------- Entrada: título o logotipo ---------- */
 if (p.vLetters) {
@@ -535,17 +536,17 @@ if (p.vLetters) {
 } else if (p.logo) {
   gsap.fromTo(
     ".p-hero__logo",
-    { clipPath: "inset(0 0 100% 0)", yPercent: 30 },
+    { clipPath: "inset(0 0 100% 0)", yPercent: isPhone ? 0 : 30 }, // teléfono: sin subir (entrada más fluida)
     { clipPath: "inset(0 0 0% 0)", yPercent: 0, duration: 1.4, delay: t0, ease: "expo.out" }
   );
 } else if (p.titleHtml || p.wipeHtml) {
   // título que ya se ve igual en la cortina: no se vuelve a animar letra a
   // letra, solo se asienta suave (así no "aparece dos veces")
-  gsap.from(".p-hero__title", { opacity: 0, y: 20, duration: 1.2, delay: Math.max(0, t0 - 0.4), ease: "power2.out" });
+  gsap.from(".p-hero__title", { opacity: 0, y: isPhone ? 0 : 20, duration: 1.2, delay: Math.max(0, t0 - 0.4), ease: "power2.out" });
 } else {
   revealChars(document.querySelector(".p-hero__title"), { delay: t0, stagger: 0.03 });
 }
-gsap.from(".p-hero__row > div", { opacity: 0, y: 14, duration: 1, stagger: 0.07, delay: t0 + 0.3, ease: "expo.out" });
+gsap.from(".p-hero__row > div", { opacity: 0, y: isPhone ? 0 : 14, duration: 1, stagger: 0.07, delay: t0 + 0.3, ease: "expo.out" });
 
 /* ---------- Portada ---------- */
 const coverEl = document.querySelector(".p-cover");
