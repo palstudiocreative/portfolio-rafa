@@ -2486,9 +2486,8 @@ html, body { overflow-x: clip; }
 
 
 
-/* herramientas: Premiere Pro, Procreate e IA generativa en la segunda línea (en ordenador) */
+/* herramientas: Premiere Pro, Procreate e IA generativa en la segunda línea */
 .tools__br { flex-basis: 100%; height: 0; margin-top: -6px; }
-@media (max-width: 700px) { .tools__br { display: none; } }
 /* PRUEBA: Experiencia y Formación a la derecha de «SOBRE MÍ» (ordenador grande).
    El título y la lista comparten la misma fila: el título no cambia de tamaño. */
 @media (min-width: 1000px) {
@@ -2518,3 +2517,9 @@ html, body { overflow-x: clip; }
 
 /* Experiencia y Formación: títulos en naranja */
 .about-full .cv h3 { color: var(--red); }
+
+/* móvil: en Formación los años van uno encima del otro, sin guion */
+@media (max-width: 700px) {
+  .cv .cv__dash { display: none; }
+  .cv .cv__y2 { display: block; }
+}
