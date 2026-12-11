@@ -2489,3 +2489,32 @@ html, body { overflow-x: clip; }
 /* herramientas: Premiere Pro, Procreate e IA generativa en la segunda línea (en ordenador) */
 .tools__br { flex-basis: 100%; height: 0; margin-top: -6px; }
 @media (max-width: 700px) { .tools__br { display: none; } }
+/* PRUEBA: Experiencia y Formación a la derecha de «SOBRE MÍ» (ordenador grande).
+   El título y la lista comparten la misma fila: el título no cambia de tamaño. */
+@media (min-width: 1000px) {
+  .about-full .about-hero { display: grid; }
+  .about-full .about-hero > * { grid-area: 1 / 1; }
+  .about-full .about-hero .cv {
+    --g: clamp(28px, 3vw, 56px);
+    position: relative; z-index: 1;
+    /* ocupa el hueco a la derecha del título… */
+    margin-left: calc(var(--title-r, 40vw) + var(--g));
+    width: calc(100% - var(--title-r, 40vw) - var(--g));
+    /* …y dentro de él va centrada, a la altura del centro del título */
+    align-self: center;
+    display: grid; grid-template-columns: repeat(3, auto);
+    justify-content: center; align-content: center;
+  }
+  /* una sola cuadrícula para las dos listas: todas las filas alineadas en las mismas columnas */
+  .about-full .about-hero .cv h3 { grid-column: 1 / -1; margin: 32px 0 10px; }
+  .about-full .about-hero .cv h3:first-child { margin-top: 0; }
+  .about-full .about-hero .cv ul, .about-full .about-hero .cv li { display: contents; }
+  .about-full .about-hero .cv li > * {
+    padding: 12px 36px 10px 0; border-bottom: 1px solid var(--line);
+  }
+  .about-full .about-hero .cv li > *:last-child { padding-right: 0; text-align: right; }
+  .about-full .about-hero .cv li:first-child > * { border-top: 1px solid var(--line); }
+}
+
+/* Experiencia y Formación: títulos en naranja */
+.about-full .cv h3 { color: var(--red); }

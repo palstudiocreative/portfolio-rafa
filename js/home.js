@@ -289,7 +289,7 @@ gsap.from(".studio__ui > *, .studio__info > *", {
     // título con trama de puntos naranja
     const ht = createHalftone(about.querySelector("#about-canvas"), { lines: ["SOBRE", "MÍ"], align: "left", top: 4, bottom: 4, saveN: false, lineGap: 0.98, overlap: 0.085, padX: 0,
       onLayout: ({ right }) => about.querySelector(".about-hero").style.setProperty("--title-r", right + "px") });
-    ht.color = getComputedStyle(document.documentElement).getPropertyValue("--red").trim() || "#e8361c";
+    ht.color = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#111110";
     // ya formado desde el principio: sin entrada, solo reacciona al pasar el ratón
     ht.assemble = 1;
     ht.init();
@@ -297,5 +297,17 @@ gsap.from(".studio__ui > *, .studio__info > *", {
     about.querySelectorAll(".cv li").forEach((li) =>
       gsap.from(li, { opacity: 0, y: 20, duration: 1, ease: "expo.out", scrollTrigger: { trigger: li, start: "top 92%" } })
     );
+  }
+}
+/* PRUEBA: en ordenador grande, Experiencia y Formación suben al lado del título */
+{
+  const cv = document.querySelector(".about-full .cv");
+  const hero = document.querySelector(".about-full .about-hero");
+  const grid = document.querySelector(".about-full .about-grid");
+  if (cv && hero && grid) {
+    const mq = matchMedia("(min-width: 1000px)");
+    const place = () => (mq.matches ? hero : grid).appendChild(cv);
+    place();
+    mq.addEventListener("change", () => { place(); ScrollTrigger.refresh(); });
   }
 }
